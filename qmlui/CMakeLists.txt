@@ -261,7 +261,6 @@ target_link_libraries(${module_name} PRIVATE
     Qt${QT_MAJOR_VERSION}::Qml
     Qt${QT_MAJOR_VERSION}::Quick
     Qt${QT_MAJOR_VERSION}::Svg
-    Qt${QT_MAJOR_VERSION}::VirtualKeyboard
     Qt${QT_MAJOR_VERSION}::Widgets
     Qt${QT_MAJOR_VERSION}::WebSockets
     qlcplusengine
@@ -312,6 +311,39 @@ qt_add_resources(qlcplusqmlui_resource_files qmlui.qrc ../resources/icons/svg/sv
 target_sources(${module_name} PUBLIC
     ${qlcplusqmlui_resource_files}
 )
+
+if(WIN32 AND qmlui)
+
+    set(_qt_package_dir "${Qt${QT_VERSION_MAJOR}_DIR}")
+
+    get_filename_component(
+        _qt_prefix
+        "${_qt_package_dir}/../../.."
+        ABSOLUTE
+    )
+
+    set(_vkb_plugin
+        "${_qt_prefix}/plugins/platforminputcontexts/qtvirtualkeyboardplugin.dll"
+    )
+
+    if(NOT EXISTS "${_vkb_plugin}")
+        message(FATAL_ERROR
+            "Qt Virtual Keyboard plugin not found: ${_vkb_plugin}"
+        )
+    endif()
+
+    add_custom_command(TARGET ${module_name} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory
+            "$<TARGET_FILE_DIR:${module_name}>/platforminputcontexts"
+
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${_vkb_plugin}"
+            "$<TARGET_FILE_DIR:${module_name}>/platforminputcontexts/qtvirtualkeyboardplugin.dll"
+
+        COMMENT "Deploying Qt Virtual Keyboard..."
+    )
+
+endif()
 
 install(TARGETS ${module_name} DESTINATION ${INSTALLROOT}/${BINDIR})
 
