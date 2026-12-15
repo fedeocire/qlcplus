@@ -20,6 +20,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
+import QtQuick.VirtualKeyboard
 
 import org.qlcplus.classes 1.0
 import "."
@@ -663,7 +664,7 @@ Rectangle
         x: mainView.safeLeft
         y: mainView.safeTop + (mainToolbar.visible ? mainToolbar.height : 0)
         width: parent.width - mainView.safeLeft - mainView.safeRight
-        height: parent.height - y - mainView.safeBottom
+        height: parent.height - y - mainView.safeBottom - (Qt.inputMethod.visible ? inputPanel.height : 0)
 
         Component.onCompleted:
         {
@@ -768,5 +769,19 @@ Rectangle
         color: Qt.rgba(0, 0, 0, 0.5)
     }
 
+    // ################ VIRTUAL KEYBOARD ################
+    InputPanel
+    {
+        id: inputPanel
+
+        z: 200
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+        y: Qt.inputMethod.visible
+        ? parent.height - height
+        : parent.height
+    }
     //PopupDisclaimer { }
 }

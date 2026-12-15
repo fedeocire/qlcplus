@@ -47,6 +47,7 @@ TextField
         controlRoot.selectAll()
         controlRoot.focus = true
         controlRoot.forceActiveFocus()
+        Qt.inputMethod.show()
     }
 
     function appendText(text)

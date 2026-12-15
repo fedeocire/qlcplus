@@ -56,10 +56,13 @@ TextInput
             originalText = text
             cursorPosition = text.length
             controlRoot.selectAll()
+            controlRoot.forceActiveFocus()
+            Qt.inputMethod.show()
         }
         else
         {
             select(0, 0)
+            Qt.inputMethod.hide()
         }
     }
 
