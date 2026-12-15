@@ -58,6 +58,8 @@ void printVersion()
 
 int main(int argc, char *argv[])
 {
+    qputenv("QT_IM_MODULE", QByteArray("qtvirtualkeyboard"));
+
     QApplication app(argc, argv);
 
     // Since Qt6, the default rendering backend is Rhi.
