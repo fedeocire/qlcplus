@@ -797,6 +797,9 @@ Rectangle
     }
 
     // ################ VIRTUAL KEYBOARD ################
+
+    // ################ VIRTUAL KEYBOARD ################
+
     InputPanel
     {
         id: inputPanel
