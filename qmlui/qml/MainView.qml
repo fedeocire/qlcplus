@@ -21,6 +21,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.VirtualKeyboard
+import QtQuick.Window
 
 import org.qlcplus.classes 1.0
 import "."
@@ -35,6 +36,28 @@ Rectangle
     color: UISettings.bgMedium
 
     property string currentContext: ""
+
+    // Campo di testo attualmente attivo
+    property var activeTextEditor:
+        Window.window ? Window.window.activeFocusItem : null
+
+    // Riconoscimento automatico di PIN e password
+    property bool sensitiveInput:
+        activeTextEditor &&
+        (
+            (typeof activeTextEditor.echoMode !== "undefined" &&
+            activeTextEditor.echoMode !== TextInput.Normal)
+            ||
+            (typeof activeTextEditor.inputMethodHints !== "undefined" &&
+            (activeTextEditor.inputMethodHints & Qt.ImhHiddenText) !== 0)
+        )
+
+    // Mostra l'anteprima solo per i campi di testo normali
+    property bool showInputPreview:
+        Qt.inputMethod.visible &&
+        activeTextEditor &&
+        typeof activeTextEditor.text !== "undefined" &&
+        !sensitiveInput
 
     // Window edges overlaid by system UI (e.g. Android status/navigation bars
     // drawn edge-to-edge). Interactive items must stay inside these margins.
@@ -664,7 +687,11 @@ Rectangle
         x: mainView.safeLeft
         y: mainView.safeTop + (mainToolbar.visible ? mainToolbar.height : 0)
         width: parent.width - mainView.safeLeft - mainView.safeRight
-        height: parent.height - y - mainView.safeBottom - (Qt.inputMethod.visible ? inputPanel.height : 0)
+        height: parent.height - y - mainView.safeBottom
+        - (Qt.inputMethod.visible
+           ? inputPanel.height +
+             (mainView.showInputPreview ? inputPreview.height : 0)
+           : 0)
 
         Component.onCompleted:
         {
@@ -770,18 +797,66 @@ Rectangle
     }
 
     // ################ VIRTUAL KEYBOARD ################
+
+    // ################ VIRTUAL KEYBOARD ################
+
     InputPanel
     {
         id: inputPanel
 
-        z: 200
+        parent: Overlay.overlay
+        z: 1000
 
         anchors.left: parent.left
         anchors.right: parent.right
 
         y: Qt.inputMethod.visible
-        ? parent.height - height
-        : parent.height
+           ? parent.height - height
+           : parent.height
     }
+
+    // ################ TEXT PREVIEW ################
+
+    Rectangle
+    {
+        id: inputPreview
+
+        parent: Overlay.overlay
+        z: 1001
+
+        width: parent.width
+        height: UISettings.listItemHeight * 1.4
+
+        x: 0
+        y: inputPanel.y - height
+
+        visible: mainView.showInputPreview
+
+        color: UISettings.bgControl
+        border.color: UISettings.highlight
+        border.width: 1
+
+        Text
+        {
+            anchors.fill: parent
+            anchors.leftMargin: 14
+            anchors.rightMargin: 14
+
+            verticalAlignment: Text.AlignVCenter
+            horizontalAlignment: Text.AlignLeft
+
+            color: UISettings.fgMain
+            font.family: UISettings.robotoFontName
+            font.pixelSize: UISettings.textSizeDefault * 1.3
+
+            elide: Text.ElideLeft
+
+            text: mainView.activeTextEditor &&
+                  typeof mainView.activeTextEditor.text !== "undefined"
+                  ? mainView.activeTextEditor.text
+                  : ""
+        }
+    }
+
     //PopupDisclaimer { }
 }
