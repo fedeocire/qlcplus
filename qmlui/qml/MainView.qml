@@ -687,10 +687,11 @@ Rectangle
         y: mainView.safeTop + (mainToolbar.visible ? mainToolbar.height : 0)
         width: parent.width - mainView.safeLeft - mainView.safeRight
         height: parent.height - y - mainView.safeBottom
-        - (Qt.inputMethod.visible
+        /*- (Qt.inputMethod.visible
            ? inputPanel.height +
              (mainView.showInputPreview ? inputPreview.height : 0)
            : 0)
+        */
 
         Component.onCompleted:
         {
