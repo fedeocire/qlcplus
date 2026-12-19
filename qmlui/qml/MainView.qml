@@ -804,8 +804,10 @@ Rectangle
     {
         id: inputPanel
 
+        parent: mainView.Window.window.contentItem
+
         //parent: Overlay.overlay
-        z: 1000
+        z: 10000
 
         anchors.left: parent.left
         anchors.right: parent.right
@@ -822,7 +824,7 @@ Rectangle
         id: inputPreview
 
         //parent: Overlay.overlay
-        z: 1001
+        z: 10000
 
         width: parent.width
         height: UISettings.listItemHeight * 1.4
