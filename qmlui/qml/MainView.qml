@@ -56,8 +56,7 @@ Rectangle
     property bool showInputPreview:
         Qt.inputMethod.visible &&
         activeTextEditor &&
-        typeof activeTextEditor.text !== "undefined" &&
-        !sensitiveInput
+        typeof activeTextEditor.text !== "undefined"
 
     // Window edges overlaid by system UI (e.g. Android status/navigation bars
     // drawn edge-to-edge). Interactive items must stay inside these margins.
@@ -856,10 +855,16 @@ Rectangle
 
             elide: Text.ElideLeft
 
-            text: mainView.activeTextEditor &&
-                  typeof mainView.activeTextEditor.text !== "undefined"
-                  ? mainView.activeTextEditor.text
-                  : ""
+            text: {
+                if (!mainView.activeTextEditor ||
+                    typeof mainView.activeTextEditor.text === "undefined")
+                    return ""
+
+                if (mainView.sensitiveInput)
+                    return "•".repeat(mainView.activeTextEditor.text.length)
+
+                return mainView.activeTextEditor.text
+            }
         }
     }
 
