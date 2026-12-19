@@ -809,8 +809,6 @@ Rectangle
 
         z: 10000
 
-        height: parent.height * 0.35
-
         anchors.left: parent.left
         anchors.right: parent.right
 
