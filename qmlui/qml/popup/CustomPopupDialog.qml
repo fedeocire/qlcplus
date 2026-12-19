@@ -20,6 +20,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls.Basic
+import QtQuick.Controls
 
 import "."
 
@@ -28,7 +29,8 @@ Dialog
     id: control
     anchors.centerIn: parent
     width: mainView.width / 3
-    parent: mainView
+    //parent: mainView
+    parent: Overlay.overlay
 
     modal: true
     closePolicy: Popup.CloseOnEscape
