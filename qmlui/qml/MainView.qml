@@ -831,7 +831,7 @@ Rectangle
         : mainView.Window.window.contentItem
         z: 10000
 
-        width: parent.width
+        width: inputPanel.width
         height: UISettings.listItemHeight * 1.4
 
         x: 0
