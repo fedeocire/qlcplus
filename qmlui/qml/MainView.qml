@@ -804,7 +804,7 @@ Rectangle
     {
         id: inputPanel
 
-        parent: Overlay.overlay
+        //parent: Overlay.overlay
         z: 1000
 
         anchors.left: parent.left
@@ -821,7 +821,7 @@ Rectangle
     {
         id: inputPreview
 
-        parent: Overlay.overlay
+        //parent: Overlay.overlay
         z: 1001
 
         width: parent.width
