@@ -834,7 +834,7 @@ Rectangle
         width: inputPanel.width
         height: UISettings.listItemHeight * 1.4
 
-        x: 0
+        x: 150
         y: inputPanel.y - height
 
         visible: mainView.showInputPreview
