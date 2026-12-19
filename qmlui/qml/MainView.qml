@@ -812,6 +812,8 @@ Rectangle
 
         anchors.left: parent.left
         anchors.right: parent.right
+        anchors.leftMargin: 150
+        anchors.rightMargin: 150
 
         y: Qt.inputMethod.visible
            ? parent.height - height
