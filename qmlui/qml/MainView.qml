@@ -29,13 +29,6 @@ import "."
 Rectangle
 {
     id: mainView
-    Component.onCompleted:
-    {
-        console.log("WINDOW:", Window.window)
-        console.log("OVERLAY:", Overlay.overlay)
-        console.log("INPUT PARENT:", inputPanel.parent)
-        console.log("INPUT Z:", inputPanel.z)
-    }
     visible: true
     width: 800
     height: 600
