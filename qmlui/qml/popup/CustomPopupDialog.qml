@@ -29,7 +29,8 @@ Dialog
     id: control
     anchors.centerIn: parent
     width: mainView.width / 3
-    parent: mainView
+    //parent: mainView
+    parent: Overlay.overlay
 
 
     modal: true
