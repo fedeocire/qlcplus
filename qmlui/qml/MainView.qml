@@ -804,9 +804,7 @@ Rectangle
     {
         id: inputPanel
 
-        parent: mainView.Window.window.contentItem
-
-        //parent: Overlay.overlay
+        parent: Overlay.overlay
         z: 10000
 
         anchors.left: parent.left
