@@ -62,8 +62,8 @@ int main(int argc, char *argv[])
 
     for (int i = 1; i < argc; ++i)
     {
-        if (QString::fromLocal8Bit(argv[i]) == "-vk" ||
-            QString::fromLocal8Bit(argv[i]) == "--virtual-keyboard")
+        if (QString::fromLocal8Bit(argv[i]) == "-t" ||
+            QString::fromLocal8Bit(argv[i]) == "--touch-keyboard")
         {
             enableVirtualKeyboard = true;
             break;
@@ -102,7 +102,7 @@ int main(int argc, char *argv[])
     parser.addHelpOption();
     parser.addVersionOption();
 
-    QCommandLineOption virtualKeyboardOption(QStringList() << "vk" << "virtual-keyboard",
+    QCommandLineOption virtualKeyboardOption(QStringList() << "t" << "touch-keyboard",
                                              "Enable Virtual Keyboard");
     parser.addOption(virtualKeyboardOption);
 
