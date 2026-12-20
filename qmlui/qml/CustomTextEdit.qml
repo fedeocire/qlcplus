@@ -39,6 +39,11 @@ TextField
     font.pixelSize: UISettings.textSizeDefault
     selectByMouse: true
 
+    onAccepted:
+    {
+        Qt.inputMethod.hide()
+    }
+
     property int radius: 3
     property alias bgColor: controlBg.color
 
