@@ -30,6 +30,7 @@ Dialog
     anchors.centerIn: parent
     width: mainView.width / 3
     parent: mainView
+    z:10000
 
 
 
