@@ -121,6 +121,8 @@ App::App()
     , m_fixtureRemapManager(nullptr)
     , m_fixtureEditor(nullptr)
 {
+    m_virtualKeyboardEnabled = qEnvironmentVariableIsSet("QLCPLUS_VIRTUAL_KEYBOARD");
+
     QSettings settings;
 
     setResizeMode(QQuickView::SizeRootObjectToView);
@@ -216,7 +218,7 @@ void App::startup()
     m_networkManager = new NetworkManager(this, m_doc, m_virtualConsole, m_simpleDesk);
     rootContext()->setContextProperty("networkManager", m_networkManager);
 
-    connect(m_networkManager, &NetworkManager::clientAccessRequest, 
+    connect(m_networkManager, &NetworkManager::clientAccessRequest,
             this, &App::slotClientAccessRequest);
     connect(m_networkManager, &NetworkManager::clientAccessRequestCancelled,
             this, &App::slotClientAccessRequestCancelled);
@@ -396,6 +398,11 @@ qreal App::screenDiagonal() const
 bool App::smallScreen() const
 {
     return m_screenDiagonal > 0 && m_screenDiagonal <= SMALL_SCREEN_INCHES;
+}
+
+bool App::virtualKeyboardEnabled() const
+{
+    return m_virtualKeyboardEnabled;
 }
 
 int App::accessMask() const

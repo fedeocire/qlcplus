@@ -58,7 +58,28 @@ void printVersion()
 
 int main(int argc, char *argv[])
 {
-    qputenv("QT_IM_MODULE", QByteArray("qtvirtualkeyboard"));
+    bool enableVirtualKeyboard = false;
+
+    for (int i = 1; i < argc; ++i)
+    {
+        if (QString::fromLocal8Bit(argv[i]) == "-vk" ||
+            QString::fromLocal8Bit(argv[i]) == "--virtual-keyboard")
+        {
+            enableVirtualKeyboard = true;
+            break;
+        }
+    }
+
+    if (enableVirtualKeyboard)
+    {
+        qputenv("QT_IM_MODULE", QByteArray("qtvirtualkeyboard"));
+        qputenv("QLCPLUS_VIRTUAL_KEYBOARD", QByteArray("1"));
+    }
+    else
+    {
+        qunsetenv("QT_IM_MODULE");
+        qunsetenv("QLCPLUS_VIRTUAL_KEYBOARD");
+    }
 
     QApplication app(argc, argv);
 
@@ -80,6 +101,10 @@ int main(int argc, char *argv[])
 
     parser.addHelpOption();
     parser.addVersionOption();
+
+    QCommandLineOption virtualKeyboardOption(QStringList() << "vk" << "virtual-keyboard",
+                                             "Enable Virtual Keyboard");
+    parser.addOption(virtualKeyboardOption);
 
     QCommandLineOption openFileOption(QStringList() << "o" << "open",
                                       "Specify a file to open.");

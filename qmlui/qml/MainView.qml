@@ -54,6 +54,7 @@ Rectangle
 
     // Mostra l'anteprima solo per i campi di testo normali
     property bool showInputPreview:
+        qlcplus.virtualKeyboardEnabled &&
         Qt.inputMethod.visible &&
         activeTextEditor &&
         typeof activeTextEditor.text !== "undefined"
@@ -798,8 +799,6 @@ Rectangle
 
     // ################ VIRTUAL KEYBOARD ################
 
-    // ################ VIRTUAL KEYBOARD ################
-
     InputPanel
     {
         id: inputPanel
@@ -810,6 +809,7 @@ Rectangle
 
         z: 10000
 
+        visible: qlcplus.virtualKeyboardEnabled && Qt.inputMethod.visible
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.leftMargin: 150
