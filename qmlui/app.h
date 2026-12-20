@@ -71,6 +71,7 @@ class App final : public QQuickView
     Q_PROPERTY(bool is3DSupported READ is3DSupported CONSTANT)
     Q_PROPERTY(qreal screenDiagonal READ screenDiagonal NOTIFY screenDiagonalChanged)
     Q_PROPERTY(bool smallScreen READ smallScreen NOTIFY screenDiagonalChanged)
+    Q_PROPERTY(bool virtualKeyboardEnabled READ virtualKeyboardEnabled CONSTANT)
 
 public:
     App();
@@ -202,6 +203,9 @@ public:
     bool is3DSupported() const;
     void set3dSupported(bool enable);
 
+    /** Enable/Disable Virtual Keyboard */
+    bool virtualKeyboardEnabled() const;
+
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
 
@@ -250,6 +254,9 @@ private:
 
     /** 3D support flag */
     bool m_is3dSupported;
+
+    /** Flag to enable/disable Virtual Keyboard */
+    bool m_virtualKeyboardEnabled = false;
 
     QTranslator *m_translator;
     QTranslator *m_translator_base;
