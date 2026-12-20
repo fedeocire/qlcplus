@@ -127,6 +127,11 @@ Rectangle
 
                 Component.onCompleted: text = fixtureBrowser.searchFilter
                 onDisplayTextChanged: fixtureBrowser.searchFilter = displayText.trim()
+
+                onAccepted:
+                {
+                    Qt.inputMethod.hide()
+                }
             }
 
             MouseArea

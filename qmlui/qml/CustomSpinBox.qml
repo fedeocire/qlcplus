@@ -90,6 +90,10 @@ SpinBox
         readOnly: !control.editable
         validator: control.validator
         inputMethodHints: Qt.ImhFormattedNumbersOnly
+        onAccepted:
+        {
+            Qt.inputMethod.hide()
+        }
     }
 
     up.indicator: Rectangle {
