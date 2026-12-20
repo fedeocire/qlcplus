@@ -829,7 +829,7 @@ Rectangle
         parent: Overlay.overlay
         ? Overlay.overlay
         : mainView.Window.window.contentItem
-        z: 10000
+        z: 10001
 
         width: inputPanel.width
         height: UISettings.listItemHeight * 1.4
