@@ -826,16 +826,14 @@ Rectangle
     {
         id: inputPreview
 
-        parent: Overlay.overlay
-        ? Overlay.overlay
-        : mainView.Window.window.contentItem
-        z: 10001
+        parent: inputPanel
+        z: 1
 
         width: inputPanel.width
         height: UISettings.listItemHeight * 1.4
 
-        x: 150
-        y: inputPanel.y - height
+        x: 0
+        y: -height
 
         visible: mainView.showInputPreview
 
